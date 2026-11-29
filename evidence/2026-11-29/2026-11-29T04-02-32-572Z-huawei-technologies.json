@@ -1,0 +1,1573 @@
+{
+  "id": "2026-11-29T04-02-32-572Z-huawei-technologies",
+  "created_at": "2026-11-29T04:02:32.572Z",
+  "subject": {
+    "name": "Huawei Technologies Co., Ltd.",
+    "jurisdiction": "CN",
+    "claim": "Huawei is headquartered in Shenzhen, China.",
+    "sample": true
+  },
+  "decision": "STOP",
+  "reasons": [
+    "\"Huawei Technologies Co., Ltd.\" is a possible match: the answer gave a match score of 1 but left the result empty. A person needs to confirm it."
+  ],
+  "findings": [
+    {
+      "check": "Registry record",
+      "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+      "attempts": 9,
+      "flag": "unverified",
+      "summary": "Registry record: no legal name given.",
+      "purchase": {
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "request": {
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Huawei Technologies Co., Ltd.",
+            "jurisdiction": "CN"
+          }
+        },
+        "direct_miner": "7393",
+        "ok": true,
+        "status": 200,
+        "miner_id": "7393",
+        "miner_name": "DataWire Corporate Registry Lookup",
+        "result": {
+          "legal_name": null,
+          "registration_id": null,
+          "active": null,
+          "jurisdiction": "CN",
+          "registered_address": null,
+          "incorporated": null
+        },
+        "field_status": {
+          "legal_name": "missing",
+          "registration_id": "missing",
+          "active": "missing",
+          "jurisdiction": "ok",
+          "registered_address": "missing",
+          "incorporated": "missing"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x04f3a02842740541b4f7b87d6a350b14a04af222ad06e8f2749326c82b3eef26",
+        "receipt": {
+          "receipt_hash": "0x96064463fdf24d2980008058e8f03bed5ae739df0d61f0110c2be5485aeb4bd8",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "4471",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924985
+        },
+        "duration_ms": 3979,
+        "error": null
+      },
+      "superseded": {
+        "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+        "request": {
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "params": {
+            "company": "Huawei Technologies Co., Ltd.",
+            "jurisdiction": "CN"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "7310099",
+        "miner_name": "VulnRank - Security, Compliance and Verified Lookups",
+        "result": {
+          "legal_name": "SHENZHEN LDROBOT CO.,LTD",
+          "registration_id": "91440300MA5ETL7D53",
+          "active": true,
+          "jurisdiction": "CN",
+          "registered_address": "南山区西丽街道国际创新谷6栋A座16楼, 深圳市, CN-GD, 518000, CN",
+          "incorporated": "2017-10-31"
+        },
+        "field_status": {
+          "legal_name": "ok",
+          "registration_id": "ok",
+          "active": "ok",
+          "jurisdiction": "ok",
+          "registered_address": "ok",
+          "incorporated": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x17e53e829a6c1cc29024f63b0b18ac6516abbf241e44220061cc61cdf39025b1",
+        "receipt": {
+          "receipt_hash": "0xfa0bae7980e1b91b62c089cdcb7aef4786408a3318d50757c2a1e818ec87cf90",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6161",
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924970
+        },
+        "duration_ms": 17542,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+          "request": {
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "params": {
+              "company": "Huawei Technologies Co., Ltd.",
+              "jurisdiction": "CN"
+            }
+          },
+          "direct_miner": "98004",
+          "ok": true,
+          "status": 200,
+          "miner_id": "98004",
+          "miner_name": "OpenSanctions EU Corp",
+          "result": {
+            "children": [],
+            "coverage": {
+              "countries": [],
+              "frequency": "daily",
+              "schedule": "0 */2 * * *",
+              "start": "2021-01-24"
+            },
+            "data": {
+              "format": "XML",
+              "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw"
+            },
+            "delta_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/delta.json",
+            "deprecated": false,
+            "description": "The combined sanctions list for the European Union, which is also the sanctions list\nused by most of the member states in place of publishing their own. Some countries, like\nFrance, do publish additional sanctions data with additional legal implications.\n\nDescription from the web site:\n\n> The correct application of financial sanctions is crucial in order to meet the\n> objectives of the Common Foreign and Security Policy and especially to help prevent\n> the financing of terrorism. The application of financial sanctions constitutes an\n> obligation for both the public and private sector. In this regard, the EU assigns\n> particular responsibility to credit and financial institutions, since they are\n> involved in the bulk of financial transfers and transactions affected by the relevant\n> Regulations.\n>\n> In order to facilitate the application of financial sanctions, the European\n> Banking Federation, the European Savings Banks Group, the European Association of\n> Co-operative Banks and the European Association of Public Banks (\"the EU Credit Sector\n> Federations\") and the Commission recognised the need for an EU consolidated list\n> of persons, groups and entities subject to CFSP related financial sanctions. It was\n> therefore agreed that the Credit Sector Federations would set up a database\n> containing the consolidated list for the Commission, which would host and maintain\n> the database and keep it up-to-date. This database was developed first and foremost\n> to assist the members of the EU Credit Sector Federations in their compliance with\n> financial sanctions.\n>\n> **Disclaimer:** While every effort is made to ensure that the database and the\n> consolidated list correctly reproduce all relevant data of the officially adopted\n> texts published in the Official Journal of the European Union, neither the Commission\n> nor the EU credit sector federations accepts any liability for possible omissions\n> of relevant data or mistakes, and for any use made of the database or of the\n> consolidated list. Only the information published in the Official Journal of the EU\n> is deemed authentic.\n\nThe data is published in a password-protected area but the generated download links\ncan be used to programmatically update the material.\n\nThis dataset covers, amongst others, the following EU policy mechanisms:\n\n- Council Regulation (EC) No 2580/2001 imposing sanctions based on Council Common Position 2001/931/CFSP\n- Council regulation (EU) 2016/1686 imposing sanctions based on Council Decision (CFSP) 2016/1693\n",
+            "disabled": false,
+            "entity_count": 16153,
+            "entry_point": "crawler.py",
+            "hidden": false,
+            "index_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/index.json",
+            "issue_count": 0,
+            "issue_levels": {},
+            "issues_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/issues.json",
+            "last_change": "2026-11-27T12:57:06",
+            "last_export": "2026-11-29T02:57:05",
+            "name": "eu_fsf",
+            "publisher": {
+              "acronym": "DG FISMA",
+              "country": "eu",
+              "country_label": "European Union",
+              "description": "The Directorate‑General for Financial Stability, Financial Services and Capital Markets\nUnion is the Commission department responsible for EU policy on financial services.\n",
+              "name": "Directorate‑General for Financial Stability, Financial Services and Capital Markets Union",
+              "official": true,
+              "url": "https://commission.europa.eu/about-european-commission/departments-and-executive-agencies/financial-stability-financial-services-and-capital-markets-union_en"
+            },
+            "resources": [
+              {
+                "checksum": "5e9899050483e6b6b6a59b7ff0e24a6ab5fa8b45",
+                "mime_type": "application/json+ftm",
+                "mime_type_label": "FollowTheMoney Entities",
+                "name": "entities.ftm.json",
+                "path": "entities.ftm.json",
+                "size": 16501093,
+                "title": "FollowTheMoney entities",
+                "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/entities.ftm.json"
+              },
+              {
+                "checksum": "e0b48428133912b4ada4c6b0252371eb36a3227a",
+                "mime_type": "text/plain",
+                "mime_type_label": "Plain text",
+                "name": "names.txt",
+                "path": "names.txt",
+                "size": 1122767,
+                "title": "Target names text file",
+                "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/names.txt"
+              },
+              {
+                "checksum": "4ba577775bf4f49883565d41b880e451505007cb",
+                "mime_type": "application/json+senzing",
+                "mime_type_label": "json+senzing",
+                "name": "senzing.json",
+                "path": "senzing.json",
+                "size": 5143651,
+                "title": "Senzing entity format",
+                "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/senzing.json"
+              },
+              {
+                "checksum": "8497144788baa416b6b4a784277d1ddd1b964df0",
+                "mime_type": "application/xml",
+                "mime_type_label": "eXtensible Markup Language",
+                "name": "source.xml",
+                "path": "source.xml",
+                "size": 26057792,
+                "title": "Source data",
+                "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/source.xml"
+              },
+              {
+                "checksum": "04b2d73ff2904a31253c580e5134b4e8a01f45a5",
+                "mime_type": "application/json",
+                "mime_type_label": "JavaScript Object Notation",
+                "name": "targets.nested.json",
+                "path": "targets.nested.json",
+                "size": 16598970,
+                "title": "Targets as nested JSON",
+                "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/targets.nested.json"
+              },
+              {
+                "checksum": "6276f6e9c1717380b0c0e2c0089f856d93d63a39",
+                "mime_type": "text/csv",
+                "mime_type_label": "Comma-separated table",
+                "name": "targets.simple.csv",
+                "path": "targets.simple.csv",
+                "size": 2696224,
+                "title": "Targets as simplified CSV",
+                "url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/targets.simple.csv"
+              }
+            ],
+            "result": "success",
+            "statistics_url": "https://data.opensanctions.org/artifacts/eu_fsf/20261129025705-euv/statistics.json",
+            "summary": "As part of the Common Foreign Security Policy the European Union publishes a sanctions list that is implemented by all member states.\n",
+            "tags": [
+              "list.sanction",
+              "publisher.west",
+              "sector.maritime",
+              "publisher.eu",
+              "publisher.europe"
+            ],
+            "target_count": 6195,
+            "thing_count": 8348,
+            "title": "EU Financial Sanctions Files (FSF)",
+            "type": "source",
+            "updated_at": "2026-11-29T02:57:05",
+            "url": "https://www.eeas.europa.eu/eeas/european-union-sanctions_en#10710",
+            "version": "20261129025705-euv"
+          },
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0x58324ad2e6528b40e89a09df6ae400916affa91a96734fe17f2ab32e452a0440",
+          "receipt": {
+            "receipt_hash": "0xbcdb0b05c985fdda4577edec2fe18b79a49ae571272275d70429772fc20dbb92",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "3160",
+            "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795924974
+          },
+          "duration_ms": 3547,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Company sanctions screen",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "attempts": 3,
+      "flag": "block",
+      "summary": "\"Huawei Technologies Co., Ltd.\" is a possible match: the answer gave a match score of 1 but left the result empty. A person needs to confirm it.",
+      "purchase": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "request": {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Huawei Technologies Co., Ltd."
+          }
+        },
+        "direct_miner": "710637",
+        "ok": true,
+        "status": 200,
+        "miner_id": "710637",
+        "miner_name": "Sanctions Name Evidence",
+        "result": {
+          "name": null,
+          "matched": null,
+          "matches": null,
+          "lists": null,
+          "match_score": 1
+        },
+        "field_status": {
+          "name": "unavailable",
+          "matched": "unavailable",
+          "matches": "unavailable",
+          "lists": "unavailable",
+          "match_score": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xde6b803a855c4ae1d9dd1ea3c75d8741911564cedd40edddc8d0969be5867f04",
+        "receipt": {
+          "receipt_hash": "0x1b4ade58a50120bd45120caeb3609cf5dcb009eece737aae1acf3443d4ea08cf",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "4860",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924995
+        },
+        "duration_ms": 26934,
+        "error": null
+      },
+      "superseded": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "request": {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Huawei Technologies Co., Ltd."
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "501",
+        "miner_name": "Telegraph Sentinel Risk Intelligence",
+        "result": {
+          "name": null,
+          "matched": false,
+          "matches": null,
+          "lists": null,
+          "match_score": 0
+        },
+        "field_status": {
+          "name": "missing",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "missing",
+          "match_score": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xa21cea409d6e917ac15ffd2854234e9710057f40323aa6f018395d6fe1c63df3",
+        "receipt": {
+          "receipt_hash": "0x4bdb67e778ce9aa36d827b011731cc5929cc2b1e60bd64b8d43d09f97fe28530",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6218",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924962
+        },
+        "duration_ms": 10115,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "request": {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Huawei Technologies Co., Ltd."
+            }
+          },
+          "direct_miner": "78001",
+          "ok": true,
+          "status": 200,
+          "miner_id": "78001",
+          "miner_name": "OpenSanctions EU FSF Index",
+          "result": {
+            "name": "eu_fsf",
+            "matched": null,
+            "matches": null,
+            "lists": [
+              "names.txt"
+            ],
+            "match_score": null
+          },
+          "field_status": {
+            "name": "ok",
+            "matched": "missing",
+            "matches": "missing",
+            "lists": "ok",
+            "match_score": "missing"
+          },
+          "cost_usd": 0.01,
+          "signal_hash": "0x2fb64742b8fe5ccc7f33dc48265f5256eef30a92e4370d6c4dab815b8ba22902",
+          "receipt": {
+            "receipt_hash": "0x8bbf9a2224fccbeb748a7697cb5662c297621194f68d5f974dfd4ba015456cf2",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "3828",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795924969
+          },
+          "duration_ms": 4932,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Regulatory filings",
+      "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+      "flag": "flag",
+      "summary": "Regulatory filings: 2 of the 8 filings mentioning \"Huawei Technologies\" in the last 12 months are national-security designations or restrictions, so a person should read whether the company is named in them: \"Notice of Availability of Designation of Chinese Military Companies\"; \"Protecting Against National Security Threats to the Communications Supply Chain Through the Equipment Authorization Program\".",
+      "purchase": {
+        "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+        "request": {
+          "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+          "params": {
+            "entity": "Huawei Technologies",
+            "period": "the last 12 months"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "88715",
+        "miner_name": "UK-enabled Regulatory Filing Window",
+        "result": {
+          "entity": "Huawei Technologies",
+          "filing_count": 8,
+          "filings": [
+            "Unified Agenda of Federal Regulatory and Deregulatory Actions-2026",
+            "Federal Acquisition Regulation: Revolutionary Federal Acquisition Regulation Overhaul Parts 1, 2, 4, 33, 39, 40, and 53",
+            "Notice of Availability of Designation of Chinese Military Companies",
+            "Regulation for Federal Financial Assistance",
+            "Information Collection Being Submitted for Review and Approval to Office of Management and Budget",
+            "Information Collection Being Reviewed by the Federal Communications Commission",
+            "Auction of Advanced Wireless Services (AWS-3) Licenses; Filing Requirements, Minimum Opening Bids, Upfront Payments, and Other Procedures for Auction 113",
+            "Protecting Against National Security Threats to the Communications Supply Chain Through the Equipment Authorization Program"
+          ],
+          "urls": [
+            "https://www.govinfo.gov/content/pkg/FR-2026-08-14/pdf/2026-16615.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2026-06-23/pdf/2026-12559.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2026-06-10/pdf/2026-11571.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2026-05-29/pdf/2026-10817.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06867.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2026-02-03/pdf/2026-02099.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2025-12-23/pdf/2025-23785.pdf",
+            "https://www.govinfo.gov/content/pkg/FR-2025-12-04/pdf/2025-21928.pdf"
+          ]
+        },
+        "field_status": {
+          "entity": "ok",
+          "filing_count": "ok",
+          "filings": "ok",
+          "urls": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xf775eb45270146ee5dfc8c3b647076c5385964c22886c624c101ed16a5e3ec48",
+        "receipt": {
+          "receipt_hash": "0xa863778be176b04bd68be963a1593d9a4a1ed5036f43577c26283e3e08d25f22",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6076",
+          "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924980
+        },
+        "duration_ms": 27661,
+        "error": null
+      }
+    },
+    {
+      "check": "Adverse media",
+      "intent": "WEB_SEARCH_GENERAL",
+      "attempts": 4,
+      "flag": "flag",
+      "summary": "Adverse media: a search answer links \"Huawei Technologies\" to a risk term, so a person should read it: \"[1] Huawei Huawei Technologies Co., Ltd. (sometimes stylized as HUAWEI; HWAH-way; Chinese: 华为; pinyin: ) is a Chinese multinational technology conglomerate company headquartered in Longgang, Shenzhen, Guangdong. Its main\".",
+      "purchase": {
+        "intent": "WEB_SEARCH_GENERAL",
+        "request": {
+          "intent": "WEB_SEARCH_GENERAL",
+          "params": {
+            "query": "Huawei Technologies lawsuit fraud investigation sanctions"
+          }
+        },
+        "direct_miner": "78432",
+        "ok": true,
+        "status": 200,
+        "miner_id": "78432",
+        "miner_name": "Wikipedia and NASA Public Source Discovery",
+        "result": {
+          "answer": "[1] Huawei\nHuawei Technologies Co., Ltd. (sometimes stylized as HUAWEI;  HWAH-way; Chinese: 华为; pinyin: ) is a Chinese multinational technology conglomerate company headquartered in Longgang, Shenzhen, Guangdong. Its main product lines include telecommunications equipment, consumer electronics, electric vehicle autonomous driving systems, and rooftop solar power products. [...] In January 2018, the United States alleged that its sanctions against Iran were violated by Huawei, which was subsequently restricted from doing business with American companies.\nSource: https://en.wikipedia.org/wiki/Huawei\nRevision: https://en.wikipedia.org/w/index.php?title=Huawei&oldid=1388401142\n\n[2] Criticism of Huawei\nThe Chinese multinational information technology and consumer electronics company Huawei has faced numerous criticisms for various aspects of its operations, particularly in regards to cybersecurity, intellectual property, and human rights violations. [...] Huawei has also faced allegations that it has engaged in corporate espionage to steal competitors' intellectual property, and in 2019, was restricted from performing commerce with U.S. companies, over allegations that it willfully exported technology of U.S. origin to Iran in violation of U.S. sanctions.\nSource: https://en.wikipedia.org/wiki/Criticism_of_Huawei\nRevision: https://en.wikipedia.org/w/index.php?title=Criticism%20of%20Huawei&oldid=1387479020\n\n[3] Richard Blumenthal\nRichard Blumenthal ( BLOO-mən-thahl; born February 13, 1946) is an American politician and attorney serving as the senior United States senator from Connecticut, a seat he has held since 2011. A member of the Democratic Party, Blumenthal previously served as U.S. attorney for the District of Connecticut, as a member of the Connecticut General Assembly, and as the 23rd Connecticut attorney general.\nSource: https://en.wikipedia.org/wiki/Richard_Blumenthal\nRevision: https://en.wikipedia.org/w/index.php?title=Richard%20Blumenthal&oldid=1388602250",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Huawei",
+            "https://en.wikipedia.org/wiki/Criticism_of_Huawei",
+            "https://en.wikipedia.org/wiki/Richard_Blumenthal"
+          ],
+          "brief": "The top Wikipedia source is Huawei."
+        },
+        "field_status": {
+          "answer": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x7e77e14587d0e451bb255182312cfa904a2fde480d24f9c6fb65101f525b8f41",
+        "receipt": {
+          "receipt_hash": "0x6180d3d894780a177dc7e64f4b60bd293de9c6c51666493b9531a62f27055862",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "5161",
+          "intent": "WEB_SEARCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925004
+        },
+        "duration_ms": 23134,
+        "error": null
+      },
+      "superseded": {
+        "intent": "WEB_SEARCH_GENERAL",
+        "request": {
+          "intent": "WEB_SEARCH_GENERAL",
+          "params": {
+            "query": "Huawei Technologies lawsuit fraud investigation sanctions"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "6217",
+        "miner_name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "result": {
+          "answer": "Huawei Technologies Co., Ltd. is a Chinese multinational technology conglomerate company headquartered in Longgang, Shenzhen, Guangdong. Its main product lines include telecommunications equipment, consumer electronics, electric vehicle autonomous driving systems, and rooftop solar power products. The company was founded in Shenzhen in 1987 by Ren Zhengfei, a veteran officer of the People's Liberation Army (PLA).",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Huawei"
+          ],
+          "brief": "Chinese multinational technology company"
+        },
+        "field_status": {
+          "answer": "ok",
+          "sources": "ok",
+          "brief": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x172e3379b1e2d37a2f53b677ef6de0bfd297eb356e4a5ec29eb0700e71d9b8c9",
+        "receipt": {
+          "receipt_hash": "0xcf2442438255dc251f5d3495e803eeee9aeac449436b19343abffc0a4d19bdd6",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6223",
+          "intent": "WEB_SEARCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924965
+        },
+        "duration_ms": 12706,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "WEB_SEARCH_GENERAL",
+          "request": {
+            "intent": "WEB_SEARCH_GENERAL",
+            "params": {
+              "query": "Huawei Technologies lawsuit fraud investigation sanctions"
+            }
+          },
+          "direct_miner": "49007",
+          "ok": true,
+          "status": 200,
+          "miner_id": "49007",
+          "miner_name": "Crossref Works Web Search",
+          "result": {
+            "answer": "Huawei Technologies lawsuit fraud investigation sanctions",
+            "sources": [
+              "Crossref"
+            ],
+            "brief": null
+          },
+          "field_status": {
+            "answer": "ok",
+            "sources": "ok",
+            "brief": "rejected"
+          },
+          "cost_usd": 0.01,
+          "signal_hash": "0x301d991efab01e1acad1d484a432c7e9b34418604743469069c56db2097a3b4f",
+          "receipt": {
+            "receipt_hash": "0x7723e6fe3af68280dde935c15ca28f26f64da5f923551f6845af43533bc7a12e",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "4287",
+            "intent": "WEB_SEARCH_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795924971
+          },
+          "duration_ms": 4024,
+          "error": null
+        },
+        {
+          "intent": "WEB_SEARCH_GENERAL",
+          "request": {
+            "intent": "WEB_SEARCH_GENERAL",
+            "params": {
+              "query": "Huawei Technologies lawsuit fraud investigation sanctions"
+            }
+          },
+          "direct_miner": "303",
+          "ok": true,
+          "status": 200,
+          "miner_id": "303",
+          "miner_name": "ChainSight Search Node — Live Web & News Intelligence",
+          "result": {
+            "answer": "Huawei",
+            "sources": [
+              "https://en.wikipedia.org/wiki/Huawei",
+              "https://en.wikipedia.org/wiki/Criticism_of_Huawei",
+              "https://en.wikipedia.org/wiki/Richard_Blumenthal",
+              "https://en.wikipedia.org/wiki/Mark_Wallace",
+              "https://en.wikipedia.org/wiki/Matthew_Whitaker",
+              "https://www.2gb.com/chinese-telco-huawei-accused-of-conspiracy-fraud-and-theft"
+            ],
+            "brief": "Huawei"
+          },
+          "field_status": {
+            "answer": "ok",
+            "sources": "ok",
+            "brief": "ok"
+          },
+          "cost_usd": 0.01,
+          "signal_hash": "0x1393cbba45343d65f00de3811bacfad35367f3643d21b36f7603f8ccf78e166a",
+          "receipt": {
+            "receipt_hash": "0xe10ed4a3ef4749465b25c58f523e49c24cff3f662f0551d162a558ce5fd97d8d",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "4970",
+            "intent": "WEB_SEARCH_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795924980
+          },
+          "duration_ms": 9755,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Claim check",
+      "intent": "FACT_CHECK_GENERAL",
+      "attempts": 5,
+      "flag": "unverified",
+      "summary": "Claim \"Huawei is headquartered in Shenzhen, China.\": no verdict given.",
+      "purchase": {
+        "intent": "FACT_CHECK_GENERAL",
+        "request": {
+          "intent": "FACT_CHECK_GENERAL",
+          "params": {
+            "claim": "Huawei is headquartered in Shenzhen, China."
+          }
+        },
+        "direct_miner": "75005",
+        "ok": true,
+        "status": 200,
+        "miner_id": "75005",
+        "miner_name": "Zenodo Records",
+        "result": {
+          "aggregations": {
+            "access_status": {
+              "buckets": [
+                {
+                  "doc_count": 4854887,
+                  "is_selected": false,
+                  "key": "open",
+                  "label": "Open"
+                },
+                {
+                  "doc_count": 185861,
+                  "is_selected": false,
+                  "key": "restricted",
+                  "label": "Restricted"
+                },
+                {
+                  "doc_count": 8922,
+                  "is_selected": false,
+                  "key": "embargoed",
+                  "label": "Embargoed"
+                },
+                {
+                  "doc_count": 1,
+                  "is_selected": false,
+                  "key": "metadata-only",
+                  "label": "Metadata-only"
+                }
+              ],
+              "label": "Access status"
+            },
+            "file_type": {
+              "buckets": [
+                {
+                  "doc_count": 2426270,
+                  "is_selected": false,
+                  "key": "pdf",
+                  "label": "PDF"
+                },
+                {
+                  "doc_count": 766454,
+                  "is_selected": false,
+                  "key": "html",
+                  "label": "HTML"
+                },
+                {
+                  "doc_count": 758497,
+                  "is_selected": false,
+                  "key": "png",
+                  "label": "PNG"
+                },
+                {
+                  "doc_count": 366194,
+                  "is_selected": false,
+                  "key": "zip",
+                  "label": "ZIP"
+                },
+                {
+                  "doc_count": 190967,
+                  "is_selected": false,
+                  "key": "txt",
+                  "label": "TXT"
+                },
+                {
+                  "doc_count": 152284,
+                  "is_selected": false,
+                  "key": "jpg",
+                  "label": "JPG"
+                },
+                {
+                  "doc_count": 95497,
+                  "is_selected": false,
+                  "key": "docx",
+                  "label": "DOCX"
+                },
+                {
+                  "doc_count": 91274,
+                  "is_selected": false,
+                  "key": "csv",
+                  "label": "CSV"
+                },
+                {
+                  "doc_count": 89181,
+                  "is_selected": false,
+                  "key": "xlsx",
+                  "label": "XLSX"
+                },
+                {
+                  "doc_count": 76209,
+                  "is_selected": false,
+                  "key": "md",
+                  "label": "MD"
+                }
+              ],
+              "label": "File type"
+            },
+            "publication_date": {
+              "buckets": [
+                {
+                  "doc_count": 9638,
+                  "is_selected": false,
+                  "key": "2000",
+                  "label": "2000"
+                },
+                {
+                  "doc_count": 11234,
+                  "is_selected": false,
+                  "key": "2001",
+                  "label": "2001"
+                },
+                {
+                  "doc_count": 15844,
+                  "is_selected": false,
+                  "key": "2002",
+                  "label": "2002"
+                },
+                {
+                  "doc_count": 29246,
+                  "is_selected": false,
+                  "key": "2003",
+                  "label": "2003"
+                },
+                {
+                  "doc_count": 24945,
+                  "is_selected": false,
+                  "key": "2004",
+                  "label": "2004"
+                },
+                {
+                  "doc_count": 37548,
+                  "is_selected": false,
+                  "key": "2005",
+                  "label": "2005"
+                },
+                {
+                  "doc_count": 38928,
+                  "is_selected": false,
+                  "key": "2006",
+                  "label": "2006"
+                },
+                {
+                  "doc_count": 48926,
+                  "is_selected": false,
+                  "key": "2007",
+                  "label": "2007"
+                },
+                {
+                  "doc_count": 44738,
+                  "is_selected": false,
+                  "key": "2008",
+                  "label": "2008"
+                },
+                {
+                  "doc_count": 52008,
+                  "is_selected": false,
+                  "key": "2009",
+                  "label": "2009"
+                },
+                {
+                  "doc_count": 55919,
+                  "is_selected": false,
+                  "key": "2010",
+                  "label": "2010"
+                },
+                {
+                  "doc_count": 64811,
+                  "is_selected": false,
+                  "key": "2011",
+                  "label": "2011"
+                },
+                {
+                  "doc_count": 71799,
+                  "is_selected": false,
+                  "key": "2012",
+                  "label": "2012"
+                },
+                {
+                  "doc_count": 87604,
+                  "is_selected": false,
+                  "key": "2013",
+                  "label": "2013"
+                },
+                {
+                  "doc_count": 114694,
+                  "is_selected": false,
+                  "key": "2014",
+                  "label": "2014"
+                },
+                {
+                  "doc_count": 111262,
+                  "is_selected": false,
+                  "key": "2015",
+                  "label": "2015"
+                },
+                {
+                  "doc_count": 138942,
+                  "is_selected": false,
+                  "key": "2016",
+                  "label": "2016"
+                },
+                {
+                  "doc_count": 171582,
+                  "is_selected": false,
+                  "key": "2017",
+                  "label": "2017"
+                },
+                {
+                  "doc_count": 187383,
+                  "is_selected": false,
+                  "key": "2018",
+                  "label": "2018"
+                },
+                {
+                  "doc_count": 195929,
+                  "is_selected": false,
+                  "key": "2019",
+                  "label": "2019"
+                },
+                {
+                  "doc_count": 223903,
+                  "is_selected": false,
+                  "key": "2020",
+                  "label": "2020"
+                },
+                {
+                  "doc_count": 267901,
+                  "is_selected": false,
+                  "key": "2021",
+                  "label": "2021"
+                },
+                {
+                  "doc_count": 289785,
+                  "is_selected": false,
+                  "key": "2022",
+                  "label": "2022"
+                },
+                {
+                  "doc_count": 345055,
+                  "is_selected": false,
+                  "key": "2023",
+                  "label": "2023"
+                },
+                {
+                  "doc_count": 416532,
+                  "is_selected": false,
+                  "key": "2024",
+                  "label": "2024"
+                },
+                {
+                  "doc_count": 620929,
+                  "is_selected": false,
+                  "key": "2025",
+                  "label": "2025"
+                },
+                {
+                  "doc_count": 1153648,
+                  "is_selected": false,
+                  "key": "2026",
+                  "label": "2026"
+                }
+              ],
+              "label": "Publication date"
+            },
+            "resource_type": {
+              "buckets": [
+                {
+                  "doc_count": 3309994,
+                  "inner": {
+                    "buckets": [
+                      {
+                        "doc_count": 1478115,
+                        "is_selected": false,
+                        "key": "publication-article",
+                        "label": "Journal article"
+                      },
+                      {
+                        "doc_count": 711162,
+                        "is_selected": false,
+                        "key": "publication-taxonomictreatment",
+                        "label": "Taxonomic treatment"
+                      },
+                      {
+                        "doc_count": 255629,
+                        "is_selected": false,
+                        "key": "publication-preprint",
+                        "label": "Preprint"
+                      },
+                      {
+                        "doc_count": 148321,
+                        "is_selected": false,
+                        "key": "publication-conferencepaper",
+                        "label": "Conference paper"
+                      },
+                      {
+                        "doc_count": 125627,
+                        "is_selected": false,
+                        "key": "publication-section",
+                        "label": "Book chapter"
+                      },
+                      {
+                        "doc_count": 81498,
+                        "is_selected": false,
+                        "key": "publication-report",
+                        "label": "Report"
+                      },
+                      {
+                        "doc_count": 73494,
+                        "is_selected": false,
+                        "key": "publication-other",
+                        "label": "Other"
+                      },
+                      {
+                        "doc_count": 46915,
+                        "is_selected": false,
+                        "key": "publication-book",
+                        "label": "Book"
+                      },
+                      {
+                        "doc_count": 38032,
+                        "is_selected": false,
+                        "key": "publication-journal",
+                        "label": "Journal"
+                      },
+                      {
+                        "doc_count": 34069,
+                        "is_selected": false,
+                        "key": "publication-workingpaper",
+                        "label": "Working paper"
+                      }
+                    ]
+                  },
+                  "is_selected": false,
+                  "key": "publication",
+                  "label": "Publication"
+                },
+                {
+                  "doc_count": 835223,
+                  "inner": {
+                    "buckets": [
+                      {
+                        "doc_count": 797935,
+                        "is_selected": false,
+                        "key": "image-figure",
+                        "label": "Figure"
+                      },
+                      {
+                        "doc_count": 25384,
+                        "is_selected": false,
+                        "key": "image-photo",
+                        "label": "Photo"
+                      },
+                      {
+                        "doc_count": 2567,
+                        "is_selected": false,
+                        "key": "image-other",
+                        "label": "Other"
+                      },
+                      {
+                        "doc_count": 2251,
+                        "is_selected": false,
+                        "key": "image-diagram",
+                        "label": "Diagram"
+                      },
+                      {
+                        "doc_count": 914,
+                        "is_selected": false,
+                        "key": "image-drawing",
+                        "label": "Drawing"
+                      },
+                      {
+                        "doc_count": 722,
+                        "is_selected": false,
+                        "key": "image-plot",
+                        "label": "Plot"
+                      }
+                    ]
+                  },
+                  "is_selected": false,
+                  "key": "image",
+                  "label": "Image"
+                },
+                {
+                  "doc_count": 532948,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "dataset",
+                  "label": "Dataset"
+                },
+                {
+                  "doc_count": 187433,
+                  "inner": {
+                    "buckets": [
+                      {
+                        "doc_count": 6534,
+                        "is_selected": false,
+                        "key": "software-computationalnotebook",
+                        "label": "Computational notebook"
+                      }
+                    ]
+                  },
+                  "is_selected": false,
+                  "key": "software",
+                  "label": "Software"
+                },
+                {
+                  "doc_count": 63665,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "presentation",
+                  "label": "Presentation"
+                },
+                {
+                  "doc_count": 42344,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "other",
+                  "label": "Other"
+                },
+                {
+                  "doc_count": 30742,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "poster",
+                  "label": "Poster"
+                },
+                {
+                  "doc_count": 13681,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "video",
+                  "label": "Video/Audio"
+                },
+                {
+                  "doc_count": 12162,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "model",
+                  "label": "Model"
+                },
+                {
+                  "doc_count": 10470,
+                  "inner": {
+                    "buckets": []
+                  },
+                  "is_selected": false,
+                  "key": "lesson",
+                  "label": "Lesson"
+                }
+              ],
+              "label": "Resource types"
+            },
+            "subject": {
+              "buckets": [
+                {
+                  "doc_count": 1633494,
+                  "is_selected": false,
+                  "key": "Biodiversity",
+                  "label": "Biodiversity"
+                },
+                {
+                  "doc_count": 1551826,
+                  "is_selected": false,
+                  "key": "Taxonomy",
+                  "label": "Taxonomy"
+                },
+                {
+                  "doc_count": 1205365,
+                  "is_selected": false,
+                  "key": "Animalia",
+                  "label": "Animalia"
+                },
+                {
+                  "doc_count": 893869,
+                  "is_selected": false,
+                  "key": "Arthropoda",
+                  "label": "Arthropoda"
+                },
+                {
+                  "doc_count": 645567,
+                  "is_selected": false,
+                  "key": "Insecta",
+                  "label": "Insecta"
+                },
+                {
+                  "doc_count": 186966,
+                  "is_selected": false,
+                  "key": "Chordata",
+                  "label": "Chordata"
+                },
+                {
+                  "doc_count": 178705,
+                  "is_selected": false,
+                  "key": "Coleoptera",
+                  "label": "Coleoptera"
+                },
+                {
+                  "doc_count": 134313,
+                  "is_selected": false,
+                  "key": "Arachnida",
+                  "label": "Arachnida"
+                },
+                {
+                  "doc_count": 128450,
+                  "is_selected": false,
+                  "key": "Hymenoptera",
+                  "label": "Hymenoptera"
+                },
+                {
+                  "doc_count": 114145,
+                  "is_selected": false,
+                  "key": "Plantae",
+                  "label": "Plantae"
+                }
+              ],
+              "label": "Subjects"
+            }
+          },
+          "hits": {
+            "hits": [
+              {
+                "conceptdoi": "10.5281/zenodo.1472064",
+                "conceptrecid": "1472064",
+                "created": "2018-10-26T10:05:12.929066+00:00",
+                "doi": "10.5281/zenodo.1472065",
+                "doi_url": "https://doi.org/10.5281/zenodo.1472065",
+                "files": [
+                  {
+                    "checksum": "md5:ba0e22db6ae63815e8daed3e085fafcd",
+                    "id": "62c25a47-298f-451f-bf22-84ae57991d2b",
+                    "key": "SEEDS FOR THE FUTURE  PROGRAM REPORT 2018 BY NANYONGA BERINDA .pdf",
+                    "links": {
+                      "self": "https://zenodo.org/api/records/1472065/files/SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/content"
+                    },
+                    "size": 2674425
+                  }
+                ],
+                "id": 1472065,
+                "links": {
+                  "access": "https://zenodo.org/api/records/1472065/access",
+                  "access_grants": "https://zenodo.org/api/records/1472065/access/grants",
+                  "access_links": "https://zenodo.org/api/records/1472065/access/links",
+                  "access_request": "https://zenodo.org/api/records/1472065/access/request",
+                  "access_users": "https://zenodo.org/api/records/1472065/access/users",
+                  "communities": "https://zenodo.org/api/records/1472065/communities",
+                  "communities-suggestions": "https://zenodo.org/api/records/1472065/communities-suggestions",
+                  "doi": "https://doi.org/10.5281/zenodo.1472065",
+                  "draft": "https://zenodo.org/api/records/1472065/draft",
+                  "file_modification": "https://zenodo.org/api/records/1472065/file-modification",
+                  "files": "https://zenodo.org/api/records/1472065/files",
+                  "latest": "https://zenodo.org/api/records/1472065/versions/latest",
+                  "latest_html": "https://zenodo.org/records/1472065/latest",
+                  "media_files": "https://zenodo.org/api/records/1472065/media-files",
+                  "parent": "https://zenodo.org/api/records/1472064",
+                  "parent_doi": "https://doi.org/10.5281/zenodo.1472064",
+                  "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.1472064",
+                  "parent_html": "https://zenodo.org/records/1472064",
+                  "preview_html": "https://zenodo.org/records/1472065?preview=1",
+                  "quota_increase": "https://zenodo.org/api/records/1472065/quota-increase",
+                  "request_deletion": "https://zenodo.org/api/records/1472065/request-deletion",
+                  "requests": "https://zenodo.org/api/records/1472065/requests",
+                  "reserve_doi": "https://zenodo.org/api/records/1472065/draft/pids/doi",
+                  "self": "https://zenodo.org/api/records/1472065",
+                  "self_doi": "https://doi.org/10.5281/zenodo.1472065",
+                  "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.1472065",
+                  "self_html": "https://zenodo.org/records/1472065",
+                  "self_iiif_manifest": "https://zenodo.org/api/iiif/record:1472065/manifest",
+                  "self_iiif_sequence": "https://zenodo.org/api/iiif/record:1472065/sequence/default",
+                  "thumbnails": {
+                    "10": "https://zenodo.org/api/iiif/record:1472065:SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/full/%5E10,/0/default.jpg",
+                    "50": "https://zenodo.org/api/iiif/record:1472065:SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/full/%5E50,/0/default.jpg",
+                    "100": "https://zenodo.org/api/iiif/record:1472065:SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/full/%5E100,/0/default.jpg",
+                    "250": "https://zenodo.org/api/iiif/record:1472065:SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/full/%5E250,/0/default.jpg",
+                    "750": "https://zenodo.org/api/iiif/record:1472065:SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/full/%5E750,/0/default.jpg",
+                    "1200": "https://zenodo.org/api/iiif/record:1472065:SEEDS%20FOR%20THE%20FUTURE%20%20PROGRAM%20REPORT%202018%20BY%20NANYONGA%20BERINDA%20.pdf/full/%5E1200,/0/default.jpg"
+                  },
+                  "versions": "https://zenodo.org/api/records/1472065/versions"
+                },
+                "metadata": {
+                  "access_right": "open",
+                  "creators": [
+                    {
+                      "affiliation": null,
+                      "name": "Nanyonga Berinda"
+                    }
+                  ],
+                  "description": "<p>During the month of April 2018, I had the opportunity to participate in Huawei&rsquo;s Seeds for the Future program in Beijing and Shenzhen, China. The purpose of this program was to explore the young ICT talents by having a hands-on technology and cultural training for two weeks.</p>\n\n<p>In the first week, we went to Beijing, the capital city of China where we were exposed to Chinese culture through visiting Chinese historical sites such The Great Wall. We also attended classes to study the Chinese language. We were later examined&nbsp; on what we had studied and then travelled to Huawei headquarters in Shenzhen . This was mainly because of the hands-on technology training in which we were exposed to the key emerging technologies and their benefits to our daily life.</p>\n\n<p>&nbsp;</p>",
+                  "doi": "10.5281/zenodo.1472065",
+                  "keywords": [
+                    "Technology",
+                    "Historical sites",
+                    "Communication"
+                  ],
+                  "language": "eng",
+                  "license": {
+                    "id": "cc-by-4.0"
+                  },
+                  "publication_date": "2018-10-26",
+                  "references": [
+                    "[Online]. Available: http://www.ebeijing.gov.cn/BeijingInformation/BeijingsHistory/t1137369.htm",
+                    "[Online]. Available: https://www.Chinahighlights.com/greatwall/history/",
+                    "[Online]. Available: https://www.theguardian.com/cities/2016/may/10/story-of-cities-39shenzhen-from-rural-village-to-the-worlds-largest-megalopolis",
+                    "[Online]. Available: https://www.travelandleisure.com/culture-design/shenzhen-Chinaculture"
+                  ],
+                  "related_identifiers": [
+                    {
+                      "identifier": "10.1234/foobar567890",
+                      "relation": "isSupplementedBy",
+                      "scheme": "doi"
+                    }
+                  ],
+                  "relations": {
+                    "version": [
+                      {
+                        "index": 0,
+                        "is_last": true,
+                        "parent": {
+                          "pid_type": "recid",
+                          "pid_value": "1472064"
+                        }
+                      }
+                    ]
+                  },
+                  "resource_type": {
+                    "subtype": "report",
+                    "title": "Report",
+                    "type": "publication"
+                  },
+                  "title": "SEEDS FOR THE FUTURE PROGRAM 2018",
+                  "version": "1.1"
+                },
+                "modified": "2024-08-02T02:22:22.115114+00:00",
+                "owners": [
+                  {
+                    "id": "47830"
+                  }
+                ],
+                "recid": "1472065",
+                "revision": 9,
+                "state": "done",
+                "stats": {
+                  "downloads": 226,
+                  "unique_downloads": 213,
+                  "unique_views": 161,
+                  "version_downloads": 226,
+                  "version_unique_downloads": 213,
+                  "version_unique_views": 161,
+                  "version_views": 166,
+                  "views": 166
+                },
+                "status": "published",
+                "submitted": true,
+                "swh": null,
+                "title": "SEEDS FOR THE FUTURE PROGRAM 2018",
+                "updated": "2024-08-02T02:22:22.115114+00:00"
+              }
+            ],
+            "total": 5049671
+          },
+          "links": {
+            "next": "https://zenodo.org/api/records?page=2&q=Huawei+is+headquartered+in+Shenzhen,+China.&size=1&sort=bestmatch",
+            "self": "https://zenodo.org/api/records?page=1&q=Huawei+is+headquartered+in+Shenzhen,+China.&size=1&sort=bestmatch"
+          }
+        },
+        "field_status": null,
+        "cost_usd": 0.01,
+        "signal_hash": "0x046c316c48d25916415ffeda563e15a989faacda0bce493eca5dc96d626bac9b",
+        "receipt": {
+          "receipt_hash": "0x1911206fe9a265c6a485ae6cdea50ff0db4c11c934f39946cf5630addb0a161d",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "3311",
+          "intent": "FACT_CHECK_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924977
+        },
+        "duration_ms": 5376,
+        "error": null
+      },
+      "superseded": {
+        "intent": "FACT_CHECK_GENERAL",
+        "request": {
+          "intent": "FACT_CHECK_GENERAL",
+          "params": {
+            "claim": "Huawei is headquartered in Shenzhen, China."
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "7420",
+        "miner_name": "FactWire Fact Check",
+        "result": {
+          "claim": "Huawei is headquartered in Shenzhen, China.",
+          "verdict": "Unverified",
+          "reasoning": "The cited sources provide context, but this source reader did not settle the entire claim. Similar wording is not verification.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Huawei",
+            "https://en.wikipedia.org/wiki/Honor_(company)"
+          ]
+        },
+        "field_status": {
+          "claim": "ok",
+          "verdict": "ok",
+          "reasoning": "ok",
+          "sources": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xc3354628baa5289c4afbe8f01389fa1501cf13805e277676981b7fd1edd422b6",
+        "receipt": {
+          "receipt_hash": "0xf6ab40685be435774b05dca3cc9ee63638c1ef6de2b33ab97e92cd33bf63df75",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "4406",
+          "intent": "FACT_CHECK_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795924963
+        },
+        "duration_ms": 10771,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "FACT_CHECK_GENERAL",
+          "request": {
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "Huawei is headquartered in Shenzhen, China."
+            }
+          },
+          "direct_miner": "75007",
+          "ok": true,
+          "status": 200,
+          "miner_id": "75007",
+          "miner_name": "Crossref Space Claim",
+          "result": {
+            "claim": null,
+            "verdict": null,
+            "reasoning": null,
+            "sources": [
+              "Crossref"
+            ]
+          },
+          "field_status": {
+            "claim": "missing",
+            "verdict": "missing",
+            "reasoning": "missing",
+            "sources": "ok"
+          },
+          "cost_usd": 0.01,
+          "signal_hash": "0xf07b69320553425ec635a849f1fbd7c428de8485a9b7dc3e74b5d2974828e6d6",
+          "receipt": {
+            "receipt_hash": "0xd8514a590e8b4e7d9369752031ff74d31b2d90b6ff67d42944194754621681ae",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "3305",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795924968
+          },
+          "duration_ms": 3913,
+          "error": null
+        },
+        {
+          "intent": "FACT_CHECK_GENERAL",
+          "request": {
+            "intent": "FACT_CHECK_GENERAL",
+            "params": {
+              "claim": "Huawei is headquartered in Shenzhen, China."
+            }
+          },
+          "direct_miner": "75009",
+          "ok": true,
+          "status": 200,
+          "miner_id": "75009",
+          "miner_name": "DuckDuckGo Population",
+          "result": {
+            "Abstract": "",
+            "AbstractSource": "",
+            "AbstractText": "",
+            "AbstractURL": "",
+            "Answer": "",
+            "AnswerType": "",
+            "Definition": "",
+            "DefinitionSource": "",
+            "DefinitionURL": "",
+            "Entity": "",
+            "Heading": "",
+            "Image": "",
+            "ImageHeight": "",
+            "ImageIsLogo": "",
+            "ImageWidth": "",
+            "Infobox": "",
+            "Redirect": "",
+            "RelatedTopics": [],
+            "Results": [],
+            "Type": "",
+            "meta": {
+              "attribution": null,
+              "blockgroup": null,
+              "created_date": "2021-03-24",
+              "description": "testing",
+              "designer": null,
+              "dev_date": "2021-03-24",
+              "dev_milestone": "development",
+              "developer": [
+                {
+                  "name": "zt",
+                  "type": "duck.co",
+                  "url": "https://duck.co/user/zt"
+                }
+              ],
+              "example_query": "",
+              "id": "just_another_test",
+              "is_stackexchange": 0,
+              "js_callback_name": "another_test",
+              "live_date": null,
+              "maintainer": {
+                "github": ""
+              },
+              "name": "Just Another Test",
+              "perl_module": "DDG::Lontail::AnotherTest",
+              "producer": null,
+              "production_state": "offline",
+              "repo": "fathead",
+              "signal_from": "just_another_test",
+              "src_domain": "how about there",
+              "src_id": null,
+              "src_name": "hi there",
+              "src_options": {
+                "directory": "",
+                "is_fanon": 0,
+                "is_mediawiki": 0,
+                "is_wikipedia": 0,
+                "language": "",
+                "min_abstract_length": null,
+                "skip_abstract": 0,
+                "skip_abstract_paren": 0,
+                "skip_icon": 0,
+                "skip_image_name": 0,
+                "skip_qr": "",
+                "src_info": "",
+                "src_skip": ""
+              },
+              "src_url": "Hello there",
+              "status": null,
+              "tab": "is this source",
+              "topic": [],
+              "unsafe": null
+            }
+          },
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0x716bd2a6c3bad544755929e13aac0263db4a8cd6f9fe1720022f5381d0005e95",
+          "receipt": {
+            "receipt_hash": "0x8cbf51db90dabadb907bd7e5a2a96c49b608873774dd24b5a0418173071b71d2",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "3307",
+            "intent": "FACT_CHECK_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795924970
+          },
+          "duration_ms": 1714,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "paid_requests": 15,
+  "total_cost_usd": 0.15,
+  "network": "eip155:11155111",
+  "network_label": "Ethereum Sepolia testnet",
+  "boundary": "Testnet: payments are Ethereum Sepolia test USDC with no monetary value. Miner answers are real; settlement is on a test network.",
+  "agent": "0x9B3c9555c28CA6cc1D07085d5fE81D9d229f0975",
+  "memo_hash": "0xa1f81c8ea8dfd4565ce0a0884789a4d7a2bb80111744fbdcc62078846049a6e9",
+  "signature": "0x05f8731ebd5fe0b21cabd5f1ebc3c6b389281c21cc8b9d44b52e4ffca230c46048243d8895ef6668f9960e8aa5470dbd3bdf90094b87dec6d22c90ce07f63c0f1c"
+}

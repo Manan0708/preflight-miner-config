@@ -1,0 +1,1416 @@
+{
+  "id": "2026-11-29T04-15-05-408Z-crv",
+  "created_at": "2026-11-29T04:15:05.408Z",
+  "application": {
+    "project": "Curve DAO",
+    "symbol": "CRV",
+    "chain": "ethereum",
+    "contract": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+    "issuer": "Curve Finance",
+    "treasury": [],
+    "pool": "CRV/WETH",
+    "social": "@CurveFinance",
+    "website": "https://www.curve.finance"
+  },
+  "decision": "REVIEW",
+  "reasons": [
+    "Contract audit: answered by miner openai, which does not declare SMART_CONTRACT_AUDIT_GENERAL, so the answer is not used.",
+    "Pool liquidity: the answer of $126,062 for CRV/WETH is far from the deepest public CRV/WETH pool ($1,164,781 on DEX Screener), so it is not used.",
+    "Social authenticity: the answer is about @curvefi, not @CurveFinance, so it is not used."
+  ],
+  "findings": [
+    {
+      "check": "Contract audit",
+      "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+      "attempts": 9,
+      "flag": "unverified",
+      "summary": "Contract audit: answered by miner openai, which does not declare SMART_CONTRACT_AUDIT_GENERAL, so the answer is not used.",
+      "purchase": {
+        "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+        "request": {
+          "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+          "params": {
+            "contract_address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+            "address": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+            "chain": "ethereum"
+          },
+          "query": "Audit the CRV token contract 0xD533a949740bb3306d119CC777fa900bA034cd52 on ethereum for a listing review: owner and admin keys, mint, burn, pause and blacklist powers, upgradeability, reentrancy and known vulnerability classes. Give a verdict (safe, caution or unsafe) and the findings."
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "openai",
+        "miner_name": "openai",
+        "result": "Here's an audit of the CRV token contract (0xD533a949740bb3306d119CC777fa900bA034cd52) on Ethereum for a listing review:\n\n**Findings:**\n\n*   **Owner and Admin Keys:** The contract uses an `Ownable` pattern. The `owner` is the address that has administrative control. This is a common pattern, but the security of the contract heavily relies on the security of the owner's private key.\n*   **Mint Powers:** The CRV token contract does **not** have a `mint` function accessible to external users or even a general `mint` function that can be called by anyone. Minting of CRV is typically handled by the Curve DAO's governance mechanisms and is not a direct function of this token contract itself.\n*   **Burn Powers:** The CRV token contract implements the standard ERC-20 `transfer` and `transferFrom` functions, which implicitly involve burning tokens if the sender's balance is reduced. There is no explicit `burn` function that allows arbitrary burning of tokens by any address. However, there is a `burn(uint256 _value)` function that can be called by any address to burn their own tokens.\n*   **Pause Powers:** The CRV token contract does **not** have a pause mechanism.\n*   **Blacklist Powers:** The CRV token contract does **not** have a blacklist mechanism.\n*   **Upgradeability:** The CRV token contract is **not** upgradeable. It is a standard ERC-20 token contract.\n*   **Reentrancy:** The contract's core ERC-20 functions (`transfer`, `transferFrom`) are generally resistant to reentrancy attacks due to the checks-effects-interactions pattern. There are no obvious reentrancy vulnerabilities in the standard token operations.\n*   **Known Vulnerability Classes:**\n    *   **ERC-20 Standard Compliance:** The contract appears to be compliant with the ERC-20 standard.\n    *   **Integer Overflow/Underflow:** Modern Solidity compilers (0.8.0+) have built-in checks for integer overflow and underflow, which mitigates this risk for recent versions. The contract's `pragma solidity ^0.8.0;` indicates it benefits from these protections.\n    *   **Front-running:** As with any token, front-running can be a concern for specific operations if there were more complex logic involved, but for standard transfers, it's a general market dynamic rather than a contract vulnerability.\n    *   **Ownership Control:** The primary risk lies with the security of the owner's private key. If compromised, the owner could potentially perform actions that might be detrimental (though in this specific contract, the owner",
+        "field_status": null,
+        "cost_usd": 0,
+        "signal_hash": "0x76c81f8170f824dd236f28c21da785b0e0281477dd18e666fc1e331da2e09304",
+        "receipt": null,
+        "duration_ms": 3612,
+        "error": null
+      }
+    },
+    {
+      "check": "Total supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "attempts": 5,
+      "flag": "ok",
+      "summary": "Total supply on-chain: 2,438,229,155 CRV, matching the contract.",
+      "purchase": {
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "request": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "0xD533a949740bb3306d119CC777fa900bA034cd52 on ethereum"
+          }
+        },
+        "direct_miner": "8453",
+        "ok": true,
+        "status": 200,
+        "miner_id": "8453",
+        "miner_name": "Truvian Exact On-Chain Truth Engine",
+        "result": {
+          "total_supply": 2438229155.2853727
+        },
+        "field_status": {
+          "total_supply": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xba04c6b58e8a069a8bffb33035008b5ce867d954e3b6112bf0a690a1c5985c91",
+        "receipt": {
+          "receipt_hash": "0x907c15b3fd95ce86d9319d7b1b50491051ffb6a6d3c66d4f7a5e7c0bbbb3bfe7",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6194",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925727
+        },
+        "duration_ms": 2600,
+        "error": null
+      },
+      "superseded": {
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "request": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "0xD533a949740bb3306d119CC777fa900bA034cd52 on ethereum"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "154005",
+        "miner_name": "Circle Stable Supply",
+        "result": {
+          "total_supply": 69581424550.11533
+        },
+        "field_status": {
+          "total_supply": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x62995d4c97ea60fdcc3c695204b0774b7d34fcf191137e6b9d19eb84534f7403",
+        "receipt": {
+          "receipt_hash": "0x24fbac8c8e2206f90c686beb60976e6a2e9529d8575ef5f167146d3fea28aac9",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "4126",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925714
+        },
+        "duration_ms": 8669,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "request": {
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "params": {
+              "token": "0xD533a949740bb3306d119CC777fa900bA034cd52 on ethereum"
+            }
+          },
+          "direct_miner": "154006",
+          "ok": true,
+          "status": 200,
+          "miner_id": "154006",
+          "miner_name": "DefiLlama Stable Supply",
+          "result": {
+            "chains": [
+              {
+                "name": "Manta",
+                "totalCirculatingUSD": {
+                  "peggedUSD": 5677641.891341126
+                }
+              },
+              {
+                "name": "ThunderCore",
+                "totalCirculatingUSD": {
+                  "peggedUSD": 0
+                }
+              },
+              {
+                "name": "Movement",
+                "totalCirculatingUSD": {
+                  "peggedUSD": 37054939.171420716
+                }
+              }
+            ],
+            "peggedAssets": "[470 items omitted]",
+            "trimmed_from_bytes": 590591
+          },
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0x4dd823b45208d684307abc29014eb52bcfd7b6da947dda0d4986d7295e593803",
+          "receipt": {
+            "receipt_hash": "0x2837102c2d31fdb34e5a45413de27fe1bd08796685a8a8474ea2dc4745d4683c",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "4128",
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925717
+          },
+          "duration_ms": 3450,
+          "error": null
+        },
+        {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "request": {
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "params": {
+              "token": "0xD533a949740bb3306d119CC777fa900bA034cd52 on ethereum"
+            }
+          },
+          "direct_miner": "27741",
+          "ok": true,
+          "status": 200,
+          "miner_id": "27741",
+          "miner_name": "por-attest",
+          "result": {
+            "assets": [
+              {
+                "asset": "FBTC",
+                "chain": "arbitrum",
+                "comparable": false,
+                "feed": "0xfb010c715Ff2B85DB9c896f0C030bF9329638905",
+                "heartbeat_seconds": 86400,
+                "name": "FBTC Proof of Reserves",
+                "source_type": "chainlink_por",
+                "supply_mapped": true
+              },
+              {
+                "asset": "iBTC",
+                "chain": "arbitrum",
+                "comparable": true,
+                "feed": "0x0543Bb6b5A57E3e7569237b67321eAB773e41401",
+                "heartbeat_seconds": 86400,
+                "name": "iBTC Proof of Reserves",
+                "source_type": "chainlink_por",
+                "supply_mapped": true
+              },
+              {
+                "asset": "AAVE.e",
+                "chain": "avalanche",
+                "comparable": true,
+                "feed": "0x14C4c668E34c09E1FBA823aD5DB47F60aeBDD4F7",
+                "heartbeat_seconds": 86400,
+                "name": "AAVE.e Proof of Reserves",
+                "source_type": "chainlink_por",
+                "supply_mapped": true
+              }
+            ],
+            "count": 74,
+            "issuer_attested": [
+              {
+                "asset": "USDC",
+                "cadence": "monthly",
+                "issuer": "Circle",
+                "name": "USD Coin",
+                "source_type": "issuer_attestation",
+                "supply_chains": [
+                  "ethereum",
+                  "base",
+                  "arbitrum",
+                  "polygon",
+                  "avalanche",
+                  "optimism",
+                  "solana"
+                ],
+                "transparency_page": "https://www.circle.com/transparency",
+                "unit": "USD"
+              },
+              {
+                "asset": "USDT",
+                "cadence": "quarterly",
+                "issuer": "Tether",
+                "name": "Tether USD",
+                "source_type": "issuer_attestation",
+                "supply_chains": [
+                  "tron",
+                  "avalanche",
+                  "ethereum",
+                  "solana"
+                ],
+                "transparency_page": "https://tether.to/en/transparency/",
+                "unit": "USD"
+              },
+              {
+                "asset": "XAUT",
+                "cadence": "quarterly",
+                "issuer": "Tether (TG Commodities)",
+                "name": "Tether Gold",
+                "source_type": "issuer_attestation",
+                "supply_chains": [
+                  "ethereum"
+                ],
+                "transparency_page": "https://gold.tether.to/",
+                "unit": "troy oz"
+              }
+            ],
+            "trimmed_from_bytes": 17694
+          },
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0xabc611b5f2b8c6e56cc701799e60fd1b1bc767aed0e845b5d967a215f4e3b4d5",
+          "receipt": {
+            "receipt_hash": "0x77a6788ca066d6394660261e185e24b312cfa2891eef6d2f729a3a3961a8a2bb",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "4865",
+            "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925724
+          },
+          "duration_ms": 3710,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Holder distribution",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "flag": "ok",
+      "summary": "107,036 distinct holders.",
+      "purchase": {
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "request": {
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "params": {
+            "token": "0xD533a949740bb3306d119CC777fa900bA034cd52",
+            "chain": "ethereum"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "4433",
+        "miner_name": "LiveCert — Sourced Answers for Agents",
+        "result": {
+          "token": null,
+          "chain": null,
+          "holders_count": 107036,
+          "token_symbol": null
+        },
+        "field_status": {
+          "token": "missing",
+          "chain": "missing",
+          "holders_count": "ok",
+          "token_symbol": "missing"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x36156ba4c1766ebc4d1e458239d8bf24360e855541c6207d718a569391b692af",
+        "receipt": {
+          "receipt_hash": "0x993af6dcae13d62f31bc7c0adceb7024bd1e992001d537357be176b302744043",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6126",
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925714
+        },
+        "duration_ms": 8956,
+        "error": null
+      }
+    },
+    {
+      "check": "Issuer sanctions screen",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "attempts": 3,
+      "flag": "ok",
+      "summary": "Issuer \"Curve Finance\": no match on OFAC SDN, OFAC Consolidated (non-SDN), UK Sanctions List (entities only), Canada autonomous sanctions (entities only), EU Financial Sanctions (entities only), US BIS Entity List (export controls), US BIS Military End User List (export controls), US BIS Denied Persons List (dated standard export-denial orders), UK Sanctions List (ships), US BIS Entity List (additional primary-row corroborated records), Canada autonomous sanctions (November 5 additional entities), Canada autonomous sanctions (corroborated ships), Canada autonomous sanctions (November 5 Iranian entity amendment).",
+      "purchase": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "request": {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Curve Finance"
+          }
+        },
+        "direct_miner": "710637",
+        "ok": true,
+        "status": 200,
+        "miner_id": "710637",
+        "miner_name": "Sanctions Name Evidence",
+        "result": {
+          "name": "Curve Finance",
+          "matched": false,
+          "matches": null,
+          "lists": [
+            "OFAC SDN",
+            "OFAC Consolidated (non-SDN)",
+            "UK Sanctions List (entities only)",
+            "Canada autonomous sanctions (entities only)",
+            "EU Financial Sanctions (entities only)",
+            "US BIS Entity List (export controls)",
+            "US BIS Military End User List (export controls)",
+            "US BIS Denied Persons List (dated standard export-denial orders)",
+            "UK Sanctions List (ships)",
+            "US BIS Entity List (additional primary-row corroborated records)",
+            "Canada autonomous sanctions (November 5 additional entities)",
+            "Canada autonomous sanctions (corroborated ships)",
+            "Canada autonomous sanctions (November 5 Iranian entity amendment)"
+          ],
+          "match_score": 0
+        },
+        "field_status": {
+          "name": "ok",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "ok",
+          "match_score": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x535313022468f769844bb0bec25753ad42e9cd95cd1d2604985a43d08ed1d898",
+        "receipt": {
+          "receipt_hash": "0x1cb8b5666f0e253f775bc129c5f8d8b1789bb3c60519e798322c998556e6e889",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "4860",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925732
+        },
+        "duration_ms": 7789,
+        "error": null
+      },
+      "superseded": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "request": {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Curve Finance"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "501",
+        "miner_name": "Telegraph Sentinel Risk Intelligence",
+        "result": {
+          "name": null,
+          "matched": false,
+          "matches": null,
+          "lists": null,
+          "match_score": 0
+        },
+        "field_status": {
+          "name": "missing",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "missing",
+          "match_score": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xd0391402430b1a67947f87c06c5f2f365ee345b6d9b3d41de242559fddb366da",
+        "receipt": {
+          "receipt_hash": "0x274de5bd4415c616e7a9d1356684a55e23dd03c5f428e29c96e57bae45ce71ba",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6218",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925715
+        },
+        "duration_ms": 9455,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "request": {
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "params": {
+              "name": "Curve Finance"
+            }
+          },
+          "direct_miner": "78001",
+          "ok": true,
+          "status": 200,
+          "miner_id": "78001",
+          "miner_name": "OpenSanctions EU FSF Index",
+          "result": {
+            "name": "eu_fsf",
+            "matched": null,
+            "matches": null,
+            "lists": [
+              "eu_fsf"
+            ],
+            "match_score": null
+          },
+          "field_status": {
+            "name": "ok",
+            "matched": "missing",
+            "matches": "missing",
+            "lists": "ok",
+            "match_score": "missing"
+          },
+          "cost_usd": 0.01,
+          "signal_hash": "0xff33d59b5bb4435b3bd33c903bc00eb466423ed330968c8d4be0d4a4573b2010",
+          "receipt": {
+            "receipt_hash": "0x2709585c2832ecc0782c905d319b79083594212584153c1b8e357087dca15a41",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "3828",
+            "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925724
+          },
+          "duration_ms": 8287,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Pool liquidity",
+      "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+      "attempts": 8,
+      "flag": "unverified",
+      "summary": "Pool liquidity: the answer of $126,062 for CRV/WETH is far from the deepest public CRV/WETH pool ($1,164,781 on DEX Screener), so it is not used.",
+      "purchase": {
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "request": {
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "params": {
+            "pool": "CRV/WETH",
+            "chain": "ethereum"
+          }
+        },
+        "direct_miner": "8453",
+        "ok": true,
+        "status": 200,
+        "miner_id": "8453",
+        "miner_name": "Truvian Exact On-Chain Truth Engine",
+        "result": {
+          "liquidity_usd": 126061.708189
+        },
+        "field_status": {
+          "liquidity_usd": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x53e80cd7daaa331a6d18082159c0d79f29c67af23332c984af0abb42869a9caf",
+        "receipt": {
+          "receipt_hash": "0x11f9e302d9f5da42944656452eb483190ece365bfd6c4c9aaea07317df25565d",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6194",
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925735
+        },
+        "duration_ms": 2731,
+        "error": null
+      },
+      "superseded": {
+        "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+        "request": {
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "params": {
+            "pool": "CRV/WETH",
+            "chain": "ethereum"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "9002",
+        "miner_name": "TxLens",
+        "result": {
+          "liquidity_usd": 294529149.1
+        },
+        "field_status": {
+          "liquidity_usd": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xd0a9723e8ba0ebe07d2ac418ad0eb95b1d9017536477af534f86347090c63216",
+        "receipt": {
+          "receipt_hash": "0xbbc70e68bec521647962be1a135b012b61193bfce44a18370adfd01c0765eba2",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6121",
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925717
+        },
+        "duration_ms": 11625,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "request": {
+            "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+            "params": {
+              "pool": "CRV/WETH",
+              "chain": "ethereum"
+            }
+          },
+          "direct_miner": "72002",
+          "ok": true,
+          "status": 200,
+          "miner_id": "72002",
+          "miner_name": "DexScreener Search",
+          "result": {
+            "pairs": "[30 items omitted]",
+            "schemaVersion": "1.0.0",
+            "trimmed_from_bytes": 72913
+          },
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0xb3f43e06b39fd1ed2595d5155d3968597a83039f80ac4d6847225f0bfd0d31b7",
+          "receipt": {
+            "receipt_hash": "0xe7ca63a7fb806b1e8a8653a3136e45a52062d5de89973ba42e0c403d9613052b",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "5688",
+            "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925725
+          },
+          "duration_ms": 1829,
+          "error": null
+        },
+        {
+          "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+          "request": {
+            "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+            "params": {
+              "pool": "CRV/WETH",
+              "chain": "ethereum"
+            }
+          },
+          "direct_miner": "190137",
+          "ok": true,
+          "status": 200,
+          "miner_id": "190137",
+          "miner_name": "Liq Bitstamp Book",
+          "result": {
+            "asks": [
+              [
+                "59253.69",
+                "1.50524385"
+              ],
+              [
+                "59253.73",
+                "0.02000000"
+              ],
+              [
+                "59253.87",
+                "0.10000000"
+              ]
+            ],
+            "bids": [
+              [
+                "59253.68",
+                "0.97976465"
+              ],
+              [
+                "59253.14",
+                "0.12657555"
+              ],
+              [
+                "59252.08",
+                "0.10000000"
+              ]
+            ],
+            "microtimestamp": "1795925726724523",
+            "timestamp": "1795925726",
+            "trimmed_from_bytes": 176956
+          },
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0x70dab3045f84ad61d64deb383e86483f9c5f311ff6d6a1f4c75efcb85db44c18",
+          "receipt": {
+            "receipt_hash": "0x324db2d4a105773a00fa6a86cae3c085d1b56a271d10eca73a0932f713ec8879",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "5960",
+            "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925729
+          },
+          "duration_ms": 4025,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Social authenticity",
+      "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+      "attempts": 4,
+      "flag": "unverified",
+      "summary": "Social authenticity: the answer is about @curvefi, not @CurveFinance, so it is not used.",
+      "purchase": {
+        "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+        "request": {
+          "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+          "params": {
+            "account": "@CurveFinance"
+          }
+        },
+        "direct_miner": "9002",
+        "ok": true,
+        "status": 200,
+        "miner_id": "9002",
+        "miner_name": "TxLens",
+        "result": {
+          "account": "@CurveFi",
+          "verdict": "likely_bot",
+          "bot_score": 0.8,
+          "signals": [
+            "The account is not listed in Wikidata as belonging to a known entity, suggesting it lacks formal documentation",
+            "its posting style typical of many DeFi projects relies on scheduled updates and templated announcements",
+            "the follower‑to‑following ratio and posting cadence likely follow a regular, high‑frequency pattern"
+          ]
+        },
+        "field_status": {
+          "account": "ok",
+          "verdict": "ok",
+          "bot_score": "ok",
+          "signals": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x27437249312a803f5e57e19fe9622773dec0eee1d318dafd4f6fa3d26c8f50ab",
+        "receipt": {
+          "receipt_hash": "0xd58541b426b153ea191b31e8f976b2e68c0d89a1a3e8311456fe78927f52030d",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6121",
+          "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925729
+        },
+        "duration_ms": 5220,
+        "error": null
+      },
+      "superseded": {
+        "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+        "request": {
+          "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+          "params": {
+            "account": "@CurveFinance"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "20260828",
+        "miner_name": "PREFLIGHT Infrastructure Signals",
+        "result": {
+          "account": "@CurveFinance",
+          "verdict": "inconclusive",
+          "bot_score": null,
+          "signals": null
+        },
+        "field_status": {
+          "account": "ok",
+          "verdict": "ok",
+          "bot_score": "missing",
+          "signals": "missing"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x015c44dd4b7b081093884c87be647b7bf5823a0a4baa07ea9f2570802152bac4",
+        "receipt": {
+          "receipt_hash": "0x2fcd5d9ad1fc0fd4262b219fd664d1c6fab19efcb775164f4e7717e24750903d",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6215",
+          "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925713
+        },
+        "duration_ms": 8166,
+        "error": null
+      },
+      "also_tried": [
+        {
+          "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+          "request": {
+            "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+            "params": {
+              "account": "@CurveFinance"
+            }
+          },
+          "direct_miner": "731068",
+          "ok": true,
+          "status": 200,
+          "miner_id": "731068",
+          "miner_name": "ZK Wiki Local and Linked Global Bot Declarations",
+          "result": {
+            "account": "@CurveFinance",
+            "verdict": "inconclusive",
+            "bot_score": null,
+            "signals": null
+          },
+          "field_status": {
+            "account": "ok",
+            "verdict": "ok",
+            "bot_score": "missing",
+            "signals": "missing"
+          },
+          "cost_usd": 0.01,
+          "signal_hash": "0xdff346f08a9f542bc60132788287c58f880555b6ab63fa18ddfb71cbd0d2eff8",
+          "receipt": {
+            "receipt_hash": "0xe3d436f04eb589accb1c8fe4abeaa199e370439953724b1d7fae266e28e58eaf",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "6055",
+            "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925718
+          },
+          "duration_ms": 2823,
+          "error": null
+        },
+        {
+          "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+          "request": {
+            "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+            "params": {
+              "account": "@CurveFinance"
+            }
+          },
+          "direct_miner": "108002",
+          "ok": true,
+          "status": 200,
+          "miner_id": "108002",
+          "miner_name": "HN New Stories",
+          "result": [
+            50684930,
+            50684926,
+            50684925,
+            50684905,
+            50684898,
+            50684808,
+            50684792,
+            50684788,
+            50684745,
+            50684731,
+            50684711,
+            50684702,
+            50684701,
+            50684686,
+            50684679,
+            50684678,
+            50684614,
+            50684611,
+            50684603,
+            50684592,
+            50684551,
+            50684534,
+            50684530,
+            50684523,
+            50684513,
+            50684509,
+            50684451,
+            50684432,
+            50684413,
+            50684403,
+            50684400,
+            50684398,
+            50684394,
+            50684387,
+            50684327,
+            50684302,
+            50684283,
+            50684282,
+            50684271,
+            50684270,
+            50684267,
+            50684252,
+            50684229,
+            50684222,
+            50684187,
+            50684115,
+            50684095,
+            50684093,
+            50684058,
+            50684017,
+            50684006,
+            50683992,
+            50683972,
+            50683965,
+            50683962,
+            50683948,
+            50683945,
+            50683943,
+            50683941,
+            50683933,
+            50683931,
+            50683914,
+            50683882,
+            50683858,
+            50683848,
+            50683838,
+            50683830,
+            50683809,
+            50683797,
+            50683789,
+            50683777,
+            50683770,
+            50683766,
+            50683698,
+            50683695,
+            50683678,
+            50683666,
+            50683650,
+            50683627,
+            50683597,
+            50683567,
+            50683565,
+            50683557,
+            50683551,
+            50683523,
+            50683499,
+            50683492,
+            50683488,
+            50683483,
+            50683482,
+            50683474,
+            50683462,
+            50683460,
+            50683447,
+            50683444,
+            50683441,
+            50683437,
+            50683410,
+            50683396,
+            50683381,
+            50683380,
+            50683356,
+            50683341,
+            50683321,
+            50683315,
+            50683285,
+            50683281,
+            50683258,
+            50683229,
+            50683223,
+            50683219,
+            50683217,
+            50683209,
+            50683207,
+            50683139,
+            50683126,
+            50683123,
+            50683089,
+            50683085,
+            50683071,
+            50683063,
+            50683051,
+            50682974,
+            50682934,
+            50682897,
+            50682896,
+            50682866,
+            50682862,
+            50682829,
+            50682763,
+            50682726,
+            50682691,
+            50682672,
+            50682670,
+            50682659,
+            50682655,
+            50682603,
+            50682580,
+            50682551,
+            50682501,
+            50682498,
+            50682492,
+            50682472,
+            50682454,
+            50682432,
+            50682385,
+            50682381,
+            50682363,
+            50682291,
+            50682263,
+            50682241,
+            50682234,
+            50682225,
+            50682218,
+            50682206,
+            50682205,
+            50682158,
+            50682134,
+            50682133,
+            50682132,
+            50682108,
+            50682097,
+            50682078,
+            50682062,
+            50682058,
+            50682041,
+            50682032,
+            50682019,
+            50681997,
+            50681996,
+            50681989,
+            50681986,
+            50681971,
+            50681970,
+            50681949,
+            50681893,
+            50681878,
+            50681860,
+            50681854,
+            50681853,
+            50681844,
+            50681829,
+            50681817,
+            50681776,
+            50681768,
+            50681753,
+            50681742,
+            50681699,
+            50681681,
+            50681678,
+            50681668,
+            50681630,
+            50681623,
+            50681622,
+            50681616,
+            50681614,
+            50681613,
+            50681608,
+            50681590,
+            50681588,
+            50681586,
+            50681571,
+            50681554,
+            50681540,
+            50681538,
+            50681524,
+            50681509,
+            50681489,
+            50681474,
+            50681472,
+            50681457,
+            50681446,
+            50681435,
+            50681432,
+            50681408,
+            50681407,
+            50681400,
+            50681390,
+            50681383,
+            50681379,
+            50681375,
+            50681360,
+            50681326,
+            50681325,
+            50681313,
+            50681308,
+            50681272,
+            50681257,
+            50681192,
+            50681181,
+            50681170,
+            50681163,
+            50681158,
+            50681136,
+            50681123,
+            50681113,
+            50681074,
+            50681071,
+            50681069,
+            50681058,
+            50681019,
+            50680968,
+            50680958,
+            50680919,
+            50680917,
+            50680882,
+            50680863,
+            50680841,
+            50680837,
+            50680832,
+            50680817,
+            50680739,
+            50680705,
+            50680655,
+            50680643,
+            50680609,
+            50680578,
+            50680560,
+            50680543,
+            50680521,
+            50680510,
+            50680491,
+            50680474,
+            50680473,
+            50680411,
+            50680407,
+            50680403,
+            50680396,
+            50680395,
+            50680386,
+            50680362,
+            50680342,
+            50680337,
+            50680335,
+            50680324,
+            50680313,
+            50680303,
+            50680295,
+            50680253,
+            50680235,
+            50680232,
+            50680226,
+            50680220,
+            50680216,
+            50680192,
+            50680175,
+            50680168,
+            50680129,
+            50680097,
+            50680096,
+            50680085,
+            50680076,
+            50680061,
+            50680059,
+            50679965,
+            50679919,
+            50679896,
+            50679888,
+            50679867,
+            50679859,
+            50679833,
+            50679822,
+            50679813,
+            50679810,
+            50679787,
+            50679780,
+            50679777,
+            50679756,
+            50679735,
+            50679732,
+            50679721,
+            50679719,
+            50679708,
+            50679698,
+            50679686,
+            50679685,
+            50679673,
+            50679659,
+            50679653,
+            50679638,
+            50679604,
+            50679594,
+            50679592,
+            50679582,
+            50679573,
+            50679565,
+            50679560,
+            50679554,
+            50679551,
+            50679527,
+            50679501,
+            50679488,
+            50679486,
+            50679478,
+            50679462,
+            50679459,
+            50679450,
+            50679434,
+            50679428,
+            50679394,
+            50679382,
+            50679359,
+            50679340,
+            50679321,
+            50679300,
+            50679293,
+            50679288,
+            50679285,
+            50679282,
+            50679272,
+            50679255,
+            50679242,
+            50679208,
+            50679198,
+            50679191,
+            50679130,
+            50679129,
+            50679125,
+            50679123,
+            50679121,
+            50679097,
+            50679072,
+            50679067,
+            50679041,
+            50679038,
+            50679023,
+            50678971,
+            50678956,
+            50678938,
+            50678901,
+            50678898,
+            50678874,
+            50678856,
+            50678845,
+            50678829,
+            50678796,
+            50678792,
+            50678779,
+            50678759,
+            50678744,
+            50678720,
+            50678713,
+            50678708,
+            50678706,
+            50678697,
+            50678691,
+            50678671,
+            50678670,
+            50678653,
+            50678651,
+            50678647,
+            50678645,
+            50678638,
+            50678632,
+            50678628,
+            50678624,
+            50678621,
+            50678602,
+            50678591,
+            50678544,
+            50678533,
+            50678530,
+            50678516,
+            50678491,
+            50678488,
+            50678483,
+            50678448,
+            50678440,
+            50678433,
+            50678423,
+            50678418,
+            50678408,
+            50678392,
+            50678390,
+            50678389,
+            50678388,
+            50678368,
+            50678367,
+            50678356,
+            50678311,
+            50678290,
+            50678283,
+            50678281,
+            50678277,
+            50678273,
+            50678270,
+            50678265,
+            50678257,
+            50678252,
+            50678242,
+            50678238,
+            50678235,
+            50678221,
+            50678194,
+            50678186,
+            50678183,
+            50678153,
+            50678148,
+            50678137,
+            50678121,
+            50678102,
+            50678100,
+            50678073,
+            50678061,
+            50678057,
+            50678052,
+            50678050,
+            50678036,
+            50678026,
+            50678002,
+            50677979,
+            50677970,
+            50677930,
+            50677895,
+            50677890,
+            50677882,
+            50677877,
+            50677874,
+            50677866,
+            50677861,
+            50677833,
+            50677822,
+            50677813,
+            50677810,
+            50677809,
+            50677797,
+            50677779,
+            50677742,
+            50677734,
+            50677732,
+            50677685,
+            50677684,
+            50677670,
+            50677629,
+            50677609,
+            50677601,
+            50677600,
+            50677582,
+            50677564,
+            50677545,
+            50677513,
+            50677511,
+            50677497,
+            50677492,
+            50677467,
+            50677445,
+            50677444,
+            50677435,
+            50677406,
+            50677377,
+            50677365,
+            50677357,
+            50677350,
+            50677344,
+            50677340,
+            50677302,
+            50677287,
+            50677281,
+            50677231,
+            50677230
+          ],
+          "field_status": null,
+          "cost_usd": 0.01,
+          "signal_hash": "0xd6a4e0990566623256ba43a7c5d0c08935521aff5591cbdd62b847ac6701a8c2",
+          "receipt": {
+            "receipt_hash": "0xac25141c28b166f09ace5c1c969ec83ebe31ffc3db6897322c77c1b518f3dd5d",
+            "rail": "escrow",
+            "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+            "miner": "3047",
+            "intent": "SOCIAL_BOT_DETECTION_GENERAL",
+            "amount_uusdc": "10000",
+            "epoch_id": 77,
+            "settlement": "epoch",
+            "chain": "telegraph",
+            "timestamp": 1795925724
+          },
+          "duration_ms": 6232,
+          "error": null
+        }
+      ]
+    },
+    {
+      "check": "Website safety",
+      "intent": "URL_SAFE_GENERAL",
+      "flag": "ok",
+      "summary": "Project website https://www.curve.finance: no threat reported.",
+      "purchase": {
+        "intent": "URL_SAFE_GENERAL",
+        "request": {
+          "intent": "URL_SAFE_GENERAL",
+          "params": {
+            "url": "https://www.curve.finance"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "42420",
+        "miner_name": "FakeWatch Crypto Phishing and Impersonation Check",
+        "result": {
+          "url": "https://www.curve.finance",
+          "verdict": "Safe",
+          "detections": 0,
+          "summary": "Long-standing popular site (Majestic top list) with no phishing list entries."
+        },
+        "field_status": {
+          "url": "ok",
+          "verdict": "ok",
+          "detections": "ok",
+          "summary": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x204e51e69f27ccb8ea7babf2ffef4de7e414b8430c5f6c36e5c8db6c030b15a2",
+        "receipt": {
+          "receipt_hash": "0x52f341113de4d91ae68ba391e2d53b29d4610e408f8e4dec1e18961411785943",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "5280",
+          "intent": "URL_SAFE_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 77,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795925713
+        },
+        "duration_ms": 7858,
+        "error": null
+      }
+    }
+  ],
+  "paid_requests": 17,
+  "total_cost_usd": 0.17,
+  "network": "eip155:11155111",
+  "network_label": "Ethereum Sepolia testnet",
+  "boundary": "Testnet: payments are Ethereum Sepolia test USDC with no monetary value. Miner answers are real; settlement is on a test network.",
+  "agent": "0x9B3c9555c28CA6cc1D07085d5fE81D9d229f0975",
+  "memo_hash": "0x7c841633b6b3a21a165e1cf2660287d3470d0c5a4ce981985b0e6a9dd2420cae",
+  "signature": "0x27dac92889522482584ba7eafaa4f9af48a24d556f4753cc6d319b8da101d55541c90cb634ef0e233753084ca4869c117223fc6d823c248c3c6a8bcaad446a461b"
+}
