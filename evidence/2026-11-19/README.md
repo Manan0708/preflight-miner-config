@@ -13,9 +13,9 @@ Payer: agent wallet `0x9B3c9555c28CA6cc1D07085d5fE81D9d229f0975`, escrow deposit
 
 ## Try the apps
 
-- Listing Desk: https://preflight-ssl-verification.vercel.app/desk
-- Allocation Agent: https://preflight-ssl-verification.vercel.app/allocator
-- Counterparty Check: https://preflight-ssl-verification.vercel.app/diligence
+- Listing Desk: https://telegraph-topaz.vercel.app/desk
+- Allocation Agent: https://telegraph-topaz.vercel.app/allocator
+- Counterparty Check: https://telegraph-topaz.vercel.app/diligence
 
 Each page shows its decision, the evidence behind every finding, the Provider, price and receipt of each paid answer, and what stayed unverified.
 
