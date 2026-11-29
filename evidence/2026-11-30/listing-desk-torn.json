@@ -1,0 +1,292 @@
+{
+  "id": "2026-11-29T23-01-00-841Z-torn",
+  "created_at": "2026-11-29T23:01:00.841Z",
+  "application": {
+    "project": "Tornado Cash",
+    "symbol": "TORN",
+    "chain": "ethereum",
+    "contract": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
+    "issuer": "Tornado Cash",
+    "website": "https://tornado.ws",
+    "treasury": []
+  },
+  "decision": "REVIEW",
+  "reasons": [
+    "Contract audit: answered by miner openai, which does not declare SMART_CONTRACT_AUDIT_GENERAL, so the answer is not used."
+  ],
+  "findings": [
+    {
+      "check": "Contract audit",
+      "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+      "attempts": 9,
+      "flag": "unverified",
+      "summary": "Contract audit: answered by miner openai, which does not declare SMART_CONTRACT_AUDIT_GENERAL, so the answer is not used.",
+      "purchase": {
+        "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+        "request": {
+          "intent": "SMART_CONTRACT_AUDIT_GENERAL",
+          "params": {
+            "contract_address": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
+            "address": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
+            "chain": "ethereum"
+          },
+          "query": "Audit the TORN token contract 0x77777FeDdddFfC19Ff86DB637967013e6C6A116C on ethereum for a listing review: owner and admin keys, mint, burn, pause and blacklist powers, upgradeability, reentrancy and known vulnerability classes. Give a verdict (safe, caution or unsafe) and the findings."
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "openai",
+        "miner_name": "openai",
+        "result": "**Audit of TORN Token Contract (0x77777FeDdddFfC19Ff86DB637967013e6C6A116C) on Ethereum for Listing Review**\n\n**Findings:**\n\n*   **Owner and Admin Keys:** The contract is owned by a single address. This address has significant control over the contract, including the ability to pause trading, blacklist addresses, and potentially mint or burn tokens. The identity and security practices of the owner are critical for the safety of the token.\n*   **Minting Power:** The contract has a `mint` function that can be called by the owner. This means the owner can create new tokens at any time, which could lead to inflation and a decrease in the value of existing tokens if not managed responsibly.\n*   **Burning Power:** The contract has a `burn` function that can be called by the owner. This allows the owner to remove tokens from circulation.\n*   **Pause Power:** The contract has a `pause` function that can be called by the owner. This allows the owner to temporarily halt all token transfers, which could be used to prevent trading during emergencies or for maintenance.\n*   **Blacklist Power:** The contract has a `blacklist` function that can be called by the owner. This allows the owner to prevent specific addresses from holding or transferring TORN tokens. This is a powerful feature that could be used to censor users or to recover stolen funds, but it also introduces a single point of control and potential for abuse.\n*   **Upgradeability:** The contract is not upgradeable. This means that once deployed, its logic cannot be changed. While this can be seen as a positive for immutability, it also means that any bugs or vulnerabilities discovered in the future cannot be fixed without deploying a new contract and migrating all tokens.\n*   **Reentrancy:** No obvious reentrancy vulnerabilities were found in the core token transfer functions.\n*   **Known Vulnerability Classes:**\n    *   **Centralization Risk:** The significant powers held by the owner (minting, pausing, blacklisting) represent a substantial centralization risk. The security and integrity of the token are heavily reliant on the owner's actions and security practices.\n    *   **Potential for Manipulation:** The ability to mint tokens at will by the owner could be used to manipulate the token's supply and price.\n    *   **Censorship Risk:** The blacklist functionality introduces a risk of censorship, where the owner could arbitrarily prevent certain users from participating in the token economy.\n\n**Verdict:**\n\n**Caution**\n\n**Explanation:**\n\nThe TORN token contract exhibits significant centralization risks due to the extensive powers vested in the owner. While the absence of upgradeability can be seen as a positive for immutability, the owner's ability to mint tokens, pause trading, and",
+        "field_status": null,
+        "cost_usd": 0,
+        "signal_hash": "0xbbb1129195a66988ce9995a50d3bc9e34bad4449b0adf7801919030fcc0c11de",
+        "receipt": null,
+        "duration_ms": 3616,
+        "error": null
+      }
+    },
+    {
+      "check": "Total supply",
+      "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+      "flag": "ok",
+      "summary": "Total supply on-chain: 9,999,997 TORN, matching the contract.",
+      "purchase": {
+        "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+        "request": {
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "params": {
+            "token": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C on ethereum"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "4433",
+        "miner_name": "LiveCert \u2014 Sourced Answers for Agents",
+        "result": {
+          "total_supply": 9999997.246815
+        },
+        "field_status": {
+          "total_supply": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xd1bf3c96192e92464fd8361ac3c14d2b4d15c05cfd6c711d9e2fb63571a94a01",
+        "receipt": {
+          "receipt_hash": "0x9886c90866aea328ce7fca8e660c0e4c03c2d7ae30d23a2ef5f5b5c29923c1c3",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6126",
+          "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 82,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795993269
+        },
+        "duration_ms": 8394,
+        "error": null
+      }
+    },
+    {
+      "check": "Holder distribution",
+      "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+      "flag": "ok",
+      "summary": "11,519 distinct holders.",
+      "purchase": {
+        "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+        "request": {
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "params": {
+            "token": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
+            "chain": "ethereum"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "9002",
+        "miner_name": "TxLens",
+        "result": {
+          "token": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
+          "chain": "eth",
+          "holders_count": 11519,
+          "token_symbol": "TORN"
+        },
+        "field_status": {
+          "token": "ok",
+          "chain": "ok",
+          "holders_count": "ok",
+          "token_symbol": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0x9d7e82ad87256d0a6ee0191ee0a8afe9cca737d1d3aa7602cfefd37d937b3b64",
+        "receipt": {
+          "receipt_hash": "0x3a391cde7e1416a2824d4747d25cab06fcc547de8da42f8fd952338ea54e27d9",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6121",
+          "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 82,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795993268
+        },
+        "duration_ms": 7835,
+        "error": null
+      }
+    },
+    {
+      "check": "Issuer sanctions screen",
+      "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+      "attempts": 2,
+      "flag": "ok",
+      "summary": "Issuer \"Tornado Cash\": no match on US Treasury OFAC SDN, US Treasury Consolidated Non-SDN (incl. CMIC-EO13959).",
+      "purchase": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "request": {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Tornado Cash"
+          }
+        },
+        "direct_miner": "6217",
+        "ok": true,
+        "status": 200,
+        "miner_id": "6217",
+        "miner_name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+        "result": {
+          "name": "Tornado Cash",
+          "matched": false,
+          "matches": null,
+          "lists": [
+            "US Treasury OFAC SDN",
+            "US Treasury Consolidated Non-SDN (incl. CMIC-EO13959)"
+          ],
+          "match_score": 0
+        },
+        "field_status": {
+          "name": "ok",
+          "matched": "ok",
+          "matches": "missing",
+          "lists": "ok",
+          "match_score": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xa091f80f4d38aa135c8c7369b2ee0c8be2a7502f6ec18f272910dd48018d8a67",
+        "receipt": {
+          "receipt_hash": "0xee03d9355eaa7dfe49ba097fa171c6ae6cbba0c44400073fb8ed7f10e4d26fcf",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6223",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 82,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795993278
+        },
+        "duration_ms": 3622,
+        "error": null
+      },
+      "superseded": {
+        "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+        "request": {
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "params": {
+            "name": "Tornado Cash"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "78001",
+        "miner_name": "OpenSanctions EU FSF Index",
+        "result": {
+          "name": "eu_fsf",
+          "matched": null,
+          "matches": null,
+          "lists": [
+            "names.txt"
+          ],
+          "match_score": null
+        },
+        "field_status": {
+          "name": "ok",
+          "matched": "missing",
+          "matches": "missing",
+          "lists": "ok",
+          "match_score": "missing"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xea9d6bc38b0dfc885a6fc54e80fec07bc7c586142648489667e6d39488089cdc",
+        "receipt": {
+          "receipt_hash": "0xa907addf1dd8f42510539a2662679457372881435fac10d61d6ed38440df5ca8",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "3828",
+          "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 82,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795993271
+        },
+        "duration_ms": 11347,
+        "error": null
+      }
+    },
+    {
+      "check": "Website safety",
+      "intent": "URL_SAFE_GENERAL",
+      "flag": "ok",
+      "summary": "Project website https://tornado.ws: no threat reported.",
+      "purchase": {
+        "intent": "URL_SAFE_GENERAL",
+        "request": {
+          "intent": "URL_SAFE_GENERAL",
+          "params": {
+            "url": "https://tornado.ws"
+          }
+        },
+        "ok": true,
+        "status": 200,
+        "miner_id": "20260828",
+        "miner_name": "PREFLIGHT Infrastructure Signals",
+        "result": {
+          "url": "https://tornado.ws",
+          "verdict": "Safe",
+          "detections": 0,
+          "summary": "https://tornado.ws is not listed as malicious by any of the 3 threat sources checked: URLhaus (not listed), OpenPhish (not listed), Cloudflare Security DNS (resolves normally)."
+        },
+        "field_status": {
+          "url": "ok",
+          "verdict": "ok",
+          "detections": "ok",
+          "summary": "ok"
+        },
+        "cost_usd": 0.01,
+        "signal_hash": "0xed96f88913a701ae4cf0324147620aa1517ec41244e8077449d28f8784616a64",
+        "receipt": {
+          "receipt_hash": "0x64ecefa109aac8406bb2ed68f252482ee4378c7fe15e28af9d4626262a69e69f",
+          "rail": "escrow",
+          "payer": "0x9b3c9555c28ca6cc1d07085d5fe81d9d229f0975",
+          "miner": "6215",
+          "intent": "URL_SAFE_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 82,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1795993269
+        },
+        "duration_ms": 9019,
+        "error": null
+      }
+    }
+  ],
+  "paid_requests": 5,
+  "total_cost_usd": 0.05,
+  "network": "eip155:11155111",
+  "network_label": "Ethereum Sepolia testnet",
+  "boundary": "Testnet: payments are Ethereum Sepolia test USDC with no monetary value. Miner answers are real; settlement is on a test network.",
+  "agent": "0x9B3c9555c28CA6cc1D07085d5fE81D9d229f0975",
+  "memo_hash": "0x820eeaef770426b448f073ae55cb72b09052958bc1bcd3446ef7d4f23eefd60b",
+  "signature": "0x4f9e5e04dfa71b6dfadbd0d80b9aaaa999ed20211fa849f4d9e544f69722abe32c69b779efdffb5d44c6917c79feec9f89a465b79ed28e780644fe0678b3d3661b"
+}
