@@ -6,7 +6,7 @@ resolvers, uptime probes, JSON-RPC on 16 chains, ECB FX, SEC filings, NVD CVEs a
 
 | | |
 |---|---|
-| Registration | **6214** on the Telegraph devnode, slug `a1-preflight` ([status](https://devnode.telegraphprotocol.com/api/miners/6214)) |
+| Registration | **6255** on the Telegraph devnode, slug `a1-preflight` ([status](https://devnode.telegraphprotocol.com/api/miners/6255)) |
 | Service | **https://telegraph-topaz.vercel.app** ([health](https://telegraph-topaz.vercel.app/health)) |
 | Manifest | [`telegraph/miner.yaml`](telegraph/miner.yaml), pinned by commit; the node fetches it from an immutable `raw.githubusercontent.com/.../<commit>/telegraph/miner.yaml` URL and checks its SHA-256 against the registered hash |
 | Network | Telegraph devnode, payments in Sepolia test USDC. This is testnet, not production demand. |
@@ -54,10 +54,11 @@ Run records with their settlement transactions are in [`evidence/`](evidence/), 
 
 ## History and known limits
 
-- **Hosting moved on 2026-11-27.** The service ran on Vercel (registrations 377, 5113 and 5218) until Vercel suspended the Hobby deployment
-  for usage on 2026-11-26 at 11:20 UTC. Since 2026-11-27 it has served from Netlify as registration
-  6214. Older evidence names the Vercel URLs; those records are kept as they were. The miner id
-  for direct requests (`/engine/v1/ask/20260828`) is unchanged and now reaches Netlify.
+- **Hosting moved twice.** The service ran on Vercel (registrations 377, 5113 and 5218) until Vercel suspended the Hobby deployment
+  for usage on 2026-11-26 at 11:20 UTC. It served from Netlify as registration 6214 on 27 Nov, moved
+  back to Vercel at telegraph-topaz.vercel.app on 28 Nov, and has been registration 6255 since
+  2026-11-30 09:12 UTC. Older evidence names earlier URLs; those records are kept as they were. The miner id
+  for direct requests (`/engine/v1/ask/20260828`) is unchanged.
 - **Model-answered Intents** (summaries, captions, Q&A and similar) use free LLM tiers. When the
   daily quota runs out, the answer says so with `found: false`. Repeated questions are cached for
   up to 24 hours.
@@ -69,8 +70,9 @@ Run records with their settlement transactions are in [`evidence/`](evidence/), 
 ## Architecture & System Overview
 
 PREFLIGHT is a live-data oracle miner registered on the Telegraph Protocol network. Every intent is
-answered by querying a named, verifiable public source at request time — there is no caching of
-answers, no model hallucination, and no guessing. The scoring of answers is performed by a
+answered from a named public source read at request time. Model-answered Intents (summaries, Q&A and
+similar) use language models grounded in sources, and their answers are cached for up to 6 hours; when
+something can't be checked, the answer says so instead of guessing. The scoring of answers is performed by a
 deterministic WebAssembly module so any party can reproduce the score from the raw values.
 
 ### High-Level Data & Settlement Flow
@@ -80,28 +82,29 @@ sequenceDiagram
     autonumber
     actor Buyer as Client / Autonomous Agent
     participant Node as Telegraph Router Node
-    participant Chain as EVM Chain (Sepolia devnet)
+    participant Chain as Ethereum Sepolia (Diamond 0x72a7…aa08b)
     participant Miner as PREFLIGHT Miner (telegraph-topaz.vercel.app)
     participant Wasm as IMW Comparator (WASM)
 
     Buyer->>Node: POST /engine/v1/ask (Intent + Parameters)
     Node-->>Buyer: 402 Payment Required (price quote in Sepolia USDC)
-    Buyer->>Buyer: Sign ERC-20 payment via @x402/fetch (no ETH needed)
+    Buyer->>Buyer: Sign an escrow payment (EIP-191) against a prior USDC deposit, or x402
     Buyer->>Node: Resend request with signed payment
     Node->>Miner: Route to endpoint declared in telegraph/miner.yaml
     Miner->>Miner: Fetch live signal from named public source
     Miner-->>Node: Return answer + signal_hash + source citation
-    Node->>Chain: Settle micropayment on Sepolia
+    Node->>Chain: Settle escrow charges in the epoch's ledger root
     Node-->>Buyer: Deliver answer (receipt in x-telegraph-receipt header)
     Note over Node,Wasm: Consensus verification round
     Node->>Wasm: imw_score_deterministic(truth, miner, spec)
     Wasm-->>Node: Score 0–10000 (deterministic, reproducible)
 ```
 
-### How registration #6214 differs from earlier registrations
+### How registration #6255 differs from earlier registrations
 
-The service previously ran under registrations 377, 5113, and 5218 on Vercel. After Vercel
-suspended the Hobby deployment on 2026-11-26, the service moved to Netlify under registration 6214.
+The service previously ran under registrations 377, 5113 and 5218 on Vercel, then 6214 on Netlify after
+Vercel suspended the Hobby deployment on 2026-11-26. It moved back to Vercel (telegraph-topaz) on 28 Nov and
+has been registration 6255 since 30 Nov.
 The miner ID (`20260828`) and all intent mappings are unchanged — only the `base_url` changed.
 Older evidence records in `evidence/` reference the Vercel URLs and are kept as-is.
 

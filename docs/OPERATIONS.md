@@ -1,6 +1,6 @@
 # PREFLIGHT Miner — Operations Runbook
 
-This document is the single source of truth for operating, updating, and monitoring the PREFLIGHT miner (`id: 20260828`, `slug: a1-preflight`, registration `6214`) on the Telegraph Protocol network.
+This document is the single source of truth for operating, updating, and monitoring the PREFLIGHT miner (`id: 20260828`, `slug: a1-preflight`, registration `6255`) on the Telegraph Protocol network.
 
 ---
 
@@ -138,7 +138,7 @@ After merging a manifest change, you must submit a transaction to the Telegraph 
 | Item | Value |
 |---|---|
 | **Registry contract** | Obtain from [Telegraph Protocol documentation](https://docs.telegraphprotocol.com) |
-| **Your miner ID** | `20260828` (Registration `6214`) |
+| **Your miner ID** | `20260828` (Registration `6255`) |
 | **New manifest URL** | `https://raw.githubusercontent.com/shreshth006/preflight-miner-config/<MERGE_COMMIT>/telegraph/miner.yaml` |
 | **New SHA-256 hash** | Output of `validate-manifest.ps1` or `sha256sum` |
 | **Signing key** | Your miner operator wallet private key |
@@ -188,9 +188,9 @@ The PREFLIGHT backend queries multiple upstream providers. If a provider is down
 
 | Signal Family | Primary Provider | Fallback | Notes |
 |---|---|---|---|
-| EVM Gas / Balance / TX | Public JSON-RPC (chain default) | Alchemy / Infura (if configured) | 16 chains supported |
+| EVM Gas / Balance / TX | Public JSON-RPC (chain default) | Other public RPCs for the same chain | 16 chains supported |
 | Crypto Prices / TVL | DefiLlama | — | Public, no key required |
-| FX Rates | Open exchange rates feed | — | Public API |
+| FX Rates | ECB reference rates (Frankfurter) | — | Public API, no key |
 | DNS lookups | Cloudflare DoH (`1.1.1.1`) | Google DoH (`8.8.8.8`) | Dual-resolver |
 | TLS verification | Direct socket handshake | — | No third party |
 | Threat feeds | Public threat intelligence APIs | — | Cited in answer |
@@ -286,7 +286,7 @@ This means: if the Telegraph node sees 8 consecutive errors from this miner, it 
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts/health-check.ps1 -All
    ```
-4. If the endpoint is persistently broken, temporarily remove it from `miner.yaml` and re-register on-chain to avoid score penalties.
+4. If the endpoint is persistently broken, temporarily remove it from `miner.yaml` and update the registration on-chain, **only between scoring windows**: an update mid-epoch can cost that epoch's scores.
 
 ---
 
